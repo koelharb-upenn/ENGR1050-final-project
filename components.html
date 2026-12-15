@@ -12,9 +12,20 @@
 
 <h1>Components</h1>
 
-<h2>Potentiometer angle sensor</h2>
+<h2>Wiring Set Up</h2>
 
-<p>A potentiometer at the pivot measures the arm's angle. The Pico reads it on pin GP26 as a number from 0 to 65535. We recorded the reading with the arm at 0 and at 90 degrees, and convert between the two. To test it, we held the arm at -60, 0, and 60 degrees and checked the angle printed in Thonny.</p>
+<p>Materials and Hardware
+Our project consisted of a Raspberry Pi Pico W, a breadboard, a MAX4466 microphone, a MAX98357A audio amplifier, a miniature speaker, and jumper wires. We selected these components to contruct the device within our budget and without soldering. However, several of the components arrived with unattached header pins and connectors that were designed to be soldered.
+Microphone Setup
+We connected the microphone's VCC and GND pins to the Pico's 3.3 V power supply and ground, respectively, and connected the microphone's analog output to GP26. Using the Pico's analog-to-digital converter (ADC), we were able to collect numerical readings from the microphone. The average voltage was approximately 1.6 V, which was consistent with the expected resting voltage of the microphone. However, the microphone did not consistently distinguish between speech and background noise, likely due to unreliable electrical connections between the unsoldered header pins and the microphone.
+Audio Recording and Python Code
+Using MicroPython in Thonny, we developed a program that collected 8,000 samples per second from the microphone over a five-second period. The program stored the readings in an array, removed the average voltage offset, and converted the numerical data into a 16-bit WAV audio file. We successfully generated an audio file on the Pico and transferred it to our computer for playback. However, the recording was static instead of recognizable speech. We were able to collect, process, store, and transfer the sensor data using the Pico, so the issue was with the mic/connections.
+Speaker and Amplifier Setup
+To produce an audio output, we connected the MAX98357A amplifier to the Pico using the I2S digital audio communication protocol. We assigned GP16 to BCLK, GP17 to LRC, and GP18 to DIN, along with the appropriate power and ground connections. We connected the speaker wires to a screw terminal intended to attach to the positive and negative outputs of the amplifier. We developed a MicroPython program to generate tones at different frequencies and amplitudes, but we were unable to produce distinguishable tones through the external speaker. The unsoldered screw terminal and header pins prevented us from making reliable electrical connections.
+Translation Process
+Our intended translation process involved transferring the recorded audio from the Pico to a computer, converting speech into text, translating the text into another language, and converting the translated text back into speech using Python libraries. We created a program to do this, but since our microphone recordings did not contain recognizable speech, we were unable to successfully integrate this process.
+Testing and Troubleshooting
+Throughout the development process, we tested the microphone and speaker independently to isolate potential sources of error. For the microphone, we compared readings in quiet environments and while speaking, adjusted the microphone's gain, tested different sampling rates, attempted digital amplification, and tested a second microphone. For the speaker, we experimented with different frequencies, volume levels, amplifier enable configurations, and mono and stereo audio signals. Despite these adjustments, we couldn't get anything except static to play..</p>
 
 <img src="media/IMG_9317.jpg" alt="The stand clamped under a lab bench with the arm hanging free." width="300">
 <img src="media/IMG_9318.jpg" alt="A jumper from the potentiometer's center pin to GP26." width="300">
